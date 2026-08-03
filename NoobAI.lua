@@ -34,7 +34,11 @@ local DEATH_SOUND_ID = "rbxassetid://139162107746216"
 local DEBUG = true               -- on-screen timers so you can actually see it working
 --=====================================================================--
 
+-- Works whether this sits inside "noob" or anywhere else in Workspace.
 local noob = script.Parent
+if noob == nil or noob.Name:lower() ~= "noob" then
+	noob = Workspace:FindFirstChild("noob", true) or script.Parent
+end
 
 repeat task.wait() until Players.LocalPlayer
 local player = Players.LocalPlayer
